@@ -87,6 +87,7 @@ You do not need to manually download these dependencies, Visual Studio should au
     	- `LethalCompany_Data/Managed/Facepunch.Steamworks.Win64.dll`
     	- `LethalCompany_Data/Managed/Unity.Collections.dll`
     	- `LethalCompany_Data/Managed/Unity.Netcode.Runtime.dll`
+    	- `LethalCompany_Data/Managed/Unity.TextMeshPro.dll`
     	- `LethalCompany_Data/Managed/UnityEngine.dll`
     	- `LethalCompany_Data/Managed/UnityEngine.CoreModule.dll`
     	- `LethalCompany_Data/Managed/UnityEngine.UI.dll`
