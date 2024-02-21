@@ -44,6 +44,14 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 ----
 
 ## Host
+### ListenOnIPv6
+- **Type:** `Boolean`
+- Default: `false`
+- Description:<br>
+	Should the game listen on IPv6 when hosting instead of IPv4 ?<br><br>
+	If hosting with "Local" option selected, the host will listen on ``::1``<br>
+	If hosting with "Allow remote connection", the host will listen on ``::``
+
 ### DefaultPort
 - **Type:** `UInt16`
 - Default: `7777`
@@ -65,7 +73,7 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 - **Type:** `String`
 - Default: `127.0.0.1`
 - Description:<br>
-	The IPv4 address that the client will use to connect to the server, by default this follows the game default address which is `127.0.0.1`, additionally player can change this in-game right before joining a game.
+	The IP address or Hostname that the client will use to connect to the server, by default this follows the game default address which is `127.0.0.1`, additionally player can change this in-game right before joining a game.
 
 	This option is also used to remember the last used address, so the next time the player opens the join menu, the in-game address input field will be pre-filled.
 
@@ -124,6 +132,18 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 
 	If set to `false`, the latency HUD related patches will be disabled.
 
+### DisableCustomLatencyRPC
+- **Type:** `Boolean`
+- Default: `false`
+- Description:<br>
+	If set to `true`, LCDirectLAN's custom RPC to measure latency will not be used, instead LCDirectLAN will use UnityTransport's GetCurrentRtt() for measuring latency, additional warning feature will be disabled too.
+
+### HideHUDWhileHosting
+- **Type:** `Boolean`
+- Default: `true`
+- Description:<br>
+	Hide the Latency HUD when hosting a game, since measuring latency to host (yourself) is not really useful.
+
 ### RTTMeasurement
 - **Type:** `Boolean`
 - Default: `true`
@@ -132,15 +152,11 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 
 	If set to `false`, the latency HUD will measure the One-Way Delay (OWD), this is the time it takes for a packet to be sent from the client to the server.
 
-### ServerLagWarning
+### DisplayWarningOnFailure
 - **Type:** `Boolean`
 - Default: `true`
 - Description:<br>
-	If set to `true`, LCDirectLAN will display a warning message in the client side if the server is experiencing processing lag (not network lag), this measures how fast the server can process the incoming ping packets from the clients and to send the response back.
-
-	The ping packets are very small and should not cause any lag, but if the server is experiencing processing lag, the server had some serious issues and the game might be very laggy. Loading huge maps, having a lot of players, or having a lot of mods can also trigger this warning as the server will be busy on processing other things than to handle the ping packets.
-
-	If set to `false`, the latency HUD will not display a warning message in the server side HUD if the server is experiencing lag.
+	If set to `true`, LCDirectLAN will Display an in-game warning when there is a problem with LatencyHUDPatch functionality.
 
 ### Offset_X
 - **Type:** `Single`
