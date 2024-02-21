@@ -10,10 +10,10 @@ LCDirectLAN can automatically use DNS available in the system to resolve the ser
 
 Base DNS Record elements visualized as a table:
 
-| Record Type | Description | Example |
+| Key Name | Description | Example |
 | --- | --- | --- |
 | Name | Name of the record | lc.example.com |
-| Type | Type of the record | SRV/TXT/A |
+| Type | Type of the record | SRV/TXT/AAAA/A |
 | TTL | Time to live of the record | 3600 |
 | Class | Class of the record | IN |
 | Data | Data of the record | See below data format for each record type |
@@ -34,7 +34,7 @@ LCDirectLAN uses the data field of this record to store the IP Address and Port 
 | priority | LCDirectLAN didn't use value of this field. | - |
 | weight | LCDirectLAN didn't use value of this field. | - |
 | port | The host Port Number. | 7777 |
-| target | The host IP Address | 127.0.0.1 |
+| target | A/AAAA Record name of the host | - |
 
 ----
 
@@ -49,10 +49,21 @@ LCDirectLAN_{ip}:{port}
 
 Where `{ip}` is replaced by the IP Address and `{port}` is replaced by the Port Number, please make sure to not left any extra spaces or characters in the data/text field.
 
+> IPv6 Address is not yet supported for TXT Record as there is a conflict in LCDirectLAN parsing, which will be fixed in future releases.
+
 Example of telling the client to join the server at `127.0.0.1` at port `7777`:
 ```plaintext
 LCDirectLAN_127.0.0.1:7777
 ```
+
+----
+
+### AAAA (IP)
+LCDirectLAN will try to resolve the server's IP Address usingAAAA record type, this has lower priority because it only resolves the IP Address and not the Port Number, requiring the player to manually input the port number to be able to join the lobby/server.
+
+AAAA record should usually be supported by DNS servers in an IPv6-capable Network, LCDirectLAN uses the address field of this record to store the IP Address.
+
+For example, if the server's IP Address is `::1`, the AAAA record address field should be `::1` (basically just the IP Address).
 
 ----
 
