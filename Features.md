@@ -49,11 +49,6 @@
 	<br>
 	<img src="../raw/main/assets/repository/Latency HUD.png"/>
 
-- Slow Server Detection<br>
-When In-Game Latency is enabled, LCDirectLAN will detect if the server is slow on processing requests and can display a notification to the player.
-<br>
-<img src="../raw/main/assets/repository/Slow Server Detection.png"/>
-
 - Modify the game default join connect timeout value to a custom value.
 <br>
 <img src="../raw/main/assets/repository/Modify Connection Timeout value.png"/>
