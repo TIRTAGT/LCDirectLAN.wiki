@@ -36,5 +36,5 @@ or from the [Thunderstore page](https://thunderstore.io/package/TIRTAGT/LCDirect
 <br>
 
 5. Launch the game and enjoy!<br>
-LCDirectLAN  will generate a default text configuration file at `BepInEx/config/TIRTAGT.LCDirectLAN.cfg`, in which you can customize if needed.<br>
+LCDirectLAN will generate a default text configuration file at `BepInEx/config/TIRTAGT.LCDirectLAN.cfg`, in which you can customize if needed.<br>
 <img src="../raw/main/assets/repository/wiki/Installation/LaunchGame.png"/>

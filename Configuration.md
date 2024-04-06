@@ -28,6 +28,24 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 - Description:<br>
 	This username is used when the player is hosting a game (acts as the host/server).
 
+### CreateHostUsernameInput
+- **Type:** `Boolean`
+- Default: `true`
+- Description:<br>
+	Create input field for Host Username in the game's host configuration window, this will move other elements on the UI and may not be compatible with other mods that also changes the host UI.
+
+	_**Requires MergeDefaultUsername disabled in order to work correctly**_
+
+### HostUsernameInput_Offset_Y
+- **Type:** `Vector3`
+- Default: `{"x":3.0,"y":-4.0,"z":-4.0}`
+- Description:<br>
+	Y Offsets for multiple UI elements that were moved to make room for HostUsernameInput if it is enabled
+	
+	X value is the Header and the Remote/Local selection button<br>
+	Y value is the confirm button<br>
+	Z value is the back button
+
 ### JoinDefaultUsername
 - **Type:** `String`
 - Default: `Lethal Player`
@@ -40,6 +58,8 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 - Description:<br>
 	If set to `true`, the JoinDefaultUsername will be used both for hosting and joining lobbies.
 	If set to `false`, the HostDefaultUsername will be used while hosting, and JoinDefaultUsername will be used while joining.
+
+	_**Having this option enabled will make the HostDefaultUsername and CreateHostUsernameInput options useless, so they will be ignored/disabled when this option is enabled.**_
 
 ----
 
@@ -113,6 +133,12 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 
 	In fact, the default value `3` is a combination for hiding IP and Port (1 + 2).
 
+### SRVHost_PreferIPv6
+- **Type:** `Boolean`
+- Default: `false`
+- Description:<br>
+	Prefer IPv6 over IPv4 for SRV Record host lookup when using DNS SRV Record to join
+
 ----
 
 ## Latency HUD
@@ -124,12 +150,9 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 	
 	For this to work, the server must have the ``Latency HUD`` option enabled in order for Player(s)/Client(s) to send ping packets to the server and measure latency as the default game does not have this feature.
 
-	Client is not required to have this option enabled, but if they do, they will be able to see the latency of each player in the lobby.
-
 	Latency is measured in milliseconds (ms), and will only be displayed while players have spawned in the lobby (basically when the game HUDManager is active).
 
-	If set to `true`, the latency HUD will be enabled, and the latency will be displayed as an text in the player's HUD.
-
+	If set to `true`, the latency HUD will be enabled, and the latency will be displayed as an text in the player's HUD.<br>
 	If set to `false`, the latency HUD related patches will be disabled.
 
 ### DisableCustomLatencyRPC
@@ -194,6 +217,6 @@ However LCDirectLAN offers a custom username for that will also be visible to ot
 - **Type:** `Single`
 - Default: `-1`
 - Description:<br>
-	Adjusts the time in seconds that the client will wait for a connection to be established before giving up, I recommend settings this to a value between 5 and 10 seconds, I personally use 5 seconds as that is still plenty of time for the client to connect to the server.
+	Adjusts the time in seconds that the client will wait for a connection to be established before giving up, I recommended value for this is between 5 and 10 seconds, I personally use 5 seconds as that is still plenty of time for the client to connect to the server.
 
 	Setting this to a zero or negative value will use the game default value, which is 60 seconds (it is indeed a very long time).

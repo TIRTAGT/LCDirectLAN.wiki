@@ -43,7 +43,7 @@
 - Custom Username support, not related to the Steam Username.<br>
 <img src="../raw/main/assets/repository/Custom Username.png"/>
 
-- In-Game Latency display, with supports for 2 types of client side measurements:
+- In-Game Latency display, with support for 2 types of client side measurements:
     - Round-Trip Time (RTT) latency to the host (*Default*)
     - One-Way latency to the host
 	<br>
